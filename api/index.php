@@ -37,6 +37,9 @@ function cuerpo(): array { $j = json_decode(cuerpo_crudo(), true); return is_arr
 function email_valido(string $e): bool { return (bool)filter_var($e, FILTER_VALIDATE_EMAIL) && strlen($e) <= 190; }
 
 function crear_sesion(int $uid): void {
+  // Las sesiones y los enlaces de recuperación caducados no se guardan más de lo necesario
+  db()->exec('DELETE FROM sgm_sesiones WHERE expira < NOW()');
+  db()->exec('DELETE FROM sgm_recuperaciones WHERE expira < NOW()');
   $token = bin2hex(random_bytes(32));
   db()->prepare('INSERT INTO sgm_sesiones (token_hash, usuario_id, expira) VALUES (?, ?, NOW() + INTERVAL ? DAY)')
     ->execute([hash('sha256', $token), $uid, SESION_DIAS]);
@@ -86,12 +89,20 @@ try {
       limitar('crear:' . ip(), 10, 60);
       if (!email_valido($email)) error_(400, 'Escribe un correo válido.');
       if (strlen($clave) < 8) error_(400, 'La contraseña debe tener al menos 8 caracteres.');
+      // Casillas separadas: condiciones de uso y política de privacidad, con la versión que se ha leído
+      $acepta = is_array($b['acepta'] ?? null) ? $b['acepta'] : [];
+      foreach (['condiciones', 'privacidad'] as $doc) {
+        if (!preg_match('/^[0-9A-Za-z.\-]{1,20}$/', (string)($acepta[$doc] ?? ''))) error_(400, 'Para crear la cuenta marca las dos casillas: condiciones de uso y política de privacidad.');
+      }
       $permitidas = array_map('strtolower', $CFG['altas_permitidas'] ?? []);
       if (!in_array($email, $permitidas, true)) error_(403, 'Este correo no tiene acceso a la app de SGM.');
       $st = db()->prepare('SELECT id FROM sgm_usuarios WHERE email = ?'); $st->execute([$email]);
       if ($st->fetch()) error_(409, 'Ese correo ya tiene cuenta. Pulsa «Ya tengo cuenta: entrar» o «¿Has olvidado tu contraseña?».');
       db()->prepare('INSERT INTO sgm_usuarios (email, hash) VALUES (?, ?)')->execute([$email, password_hash($clave, PASSWORD_DEFAULT)]);
-      crear_sesion((int)db()->lastInsertId());
+      $uid = (int)db()->lastInsertId();
+      $ins = db()->prepare('INSERT INTO sgm_aceptaciones (usuario_id, documento, version) VALUES (?, ?, ?)');
+      foreach (['condiciones', 'privacidad'] as $doc) $ins->execute([$uid, $doc, (string)$acepta[$doc]]);
+      crear_sesion($uid);
       responder(200, ['ok' => true, 'usuario' => ['email' => $email]]);
     }
 

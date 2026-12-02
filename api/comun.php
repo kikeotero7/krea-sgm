@@ -50,6 +50,16 @@ function db(): PDO {
       creado DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
       INDEX (usuario_id, version)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+  // Registro de aceptaciones de los textos legales: quién, qué documento, qué versión y cuándo (sin IP)
+  $pdo->exec("CREATE TABLE IF NOT EXISTS sgm_aceptaciones (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      usuario_id INT NOT NULL,
+      documento VARCHAR(40) NOT NULL,
+      version VARCHAR(20) NOT NULL,
+      accion VARCHAR(10) NOT NULL DEFAULT 'acepta',
+      momento DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      INDEX (usuario_id)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
   return $pdo;
 }
 
