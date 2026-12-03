@@ -5,6 +5,13 @@ b=lambda f:'data:image/webp;base64,'+base64.b64encode(open(f,'rb').read()).decod
 src=open('src.html',encoding='utf-8').read()
 for k,f in (('__LOGO_FULL__','logo-full-s.webp'),('__LOGO_MARK__','logo-mark-s.webp'),('__LOGO_LOGIN__','logo-login.webp'),('__KV_ARQUITECTURA__','photos/kv-arquitectura.webp')):
     src=src.replace(k,b(f))
+# Datos del titular (Sergio) para el aviso legal: vienen de los secretos de GitHub al publicar, nunca se guardan en el repo
+import html
+def dato(n):
+    v=(os.environ.get(n) or '').strip() or '(se muestra en la app publicada)'
+    return html.escape(v).replace('`','&#96;').replace('$','&#36;').replace('\\','&#92;')
+for k,n in (('__SGM_NIF__','SGM_NIF'),('__SGM_DOMICILIO__','SGM_DOMICILIO'),('__SGM_CORREO__','SGM_CORREO')):
+    src=src.replace(k,dato(n))
 open('sgm-presupuestos.html','w',encoding='utf-8').write(src)   # demo (artifact)
 # real app
 real=src.replace('const DEMO=true;','const DEMO=false;',1)
