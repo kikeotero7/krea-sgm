@@ -15,6 +15,11 @@ jobs:
       - name: Comprobar que la API no tiene errores (si falla, no se publica)
         run: for f in api/*.php; do php -l "$f"; done
       - name: Generar la app
+        env:
+          # Datos del titular para el aviso legal (secretos: no se guardan en el repo público)
+          SGM_NIF: ${{ secrets.SGM_NIF }}
+          SGM_DOMICILIO: ${{ secrets.SGM_DOMICILIO }}
+          SGM_CORREO: ${{ secrets.SGM_CORREO }}
         run: |
           pip install --quiet pillow
           python3 src/build.py
