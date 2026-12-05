@@ -7,11 +7,12 @@
 - Backend PHP + MySQL en `api/` (OVH, tablas `sgm_`). Se publica sola con GitHub Actions por FTP al hacer push a `main`.
 - Marca: verde `#14741a`, bosque `#14261a`, logo con letras oscuras (va siempre sobre blanco). PDF con el formato de cajas verdes que le gusta a Kike.
 - Entrada y parte legal según el estándar KREA (skill `krea-entrada-apps`); © KREAVANCE al pie.
+- Ficha de alta en `FUNCIONES.md` (skill `krea-alta-proyecto`): se actualiza en el mismo PR en que cambia algo.
 - Kike revisa por enlace: tras cada cambio, publicar y pasarle https://sgm.kreadigitalstudio.es (y `/demo/`).
 
 ## Legal (revisión con la skill `krea-legal-apps`, 02-12-2026)
 
-Resumen para empezar: guarda datos de Sergio (correo y contraseña cifrada) y de sus clientes (nombre, teléfono, correo, dirección, NIF), obras, gastos y fotos de tickets. Sin datos sensibles. Uso profesional (solo correos de `ALTAS_PERMITIDAS`), en España, sin cobro dentro de la app. Proveedores: OVHcloud (Francia: web, base de datos y correo), Anthropic (EE. UU.: asistente y lectura de tickets), Google Fonts (EE. UU.) y cdnjs/Cloudflare (EE. UU.). Solo almacenamiento técnico, sin cookies de seguimiento. SGM es responsable de los datos de sus clientes; KREAVANCE, encargado.
+Resumen para empezar: guarda datos de Sergio (correo y contraseña cifrada) y de sus clientes (nombre, teléfono, correo, dirección, NIF), obras, gastos y fotos de tickets. Sin datos sensibles. Uso profesional (solo correos de `ALTAS_PERMITIDAS`), en España, sin cobro dentro de la app. Proveedores: OVHcloud (Francia: web, base de datos y correo), Anthropic (EE. UU.: asistente y lectura de tickets). Desde el 05-12-2026 letras y librerías del PDF se sirven desde el propio hosting (`src/fonts/`, `src/vendor/`). Solo almacenamiento técnico, sin cookies de seguimiento. SGM es responsable de los datos de sus clientes; KREAVANCE, encargado.
 
 Estado: ✅ hecho · ❌ falta (trabajo técnico) · ➖ no aplica · ❓ decide Kike o Sergio
 
@@ -20,7 +21,7 @@ Estado: ✅ hecho · ❌ falta (trabajo técnico) · ➖ no aplica · ❓ decide
 | Aviso legal | ❓ | Hoy el titular es KREAVANCE con el NIF de Kike. Propuesta: titular Construcciones SGM (Sergio García Molina) con su NIF y domicilio, cargados desde la configuración del servidor (nunca en el repo), y KREAVANCE como «creación y desarrollo». |
 | Política de privacidad | ✅ | Completada el 02-12: proveedores con país, qué va a la IA, dictado por voz, IP de los intentos de entrada. |
 | Condiciones de uso | ✅ | Enlazadas en la entrada, en Ajustes y en el pie. |
-| Cookies | ✅ | Solo técnicas (sesión y copia local); dice que Google Fonts y cdnjs reciben la IP. |
+| Cookies | ✅ | Solo técnicas (sesión y copia local). Desde el 05-12 (versión 1.1) dice que nada se descarga de fuera. |
 | Desistimiento y reembolsos | ➖ | No se vende nada dentro de la app ni a particulares (el contrato KREAVANCE-SGM va aparte). |
 | Información sobre la IA | ✅ | El asistente se presenta como IA (Claude, de Anthropic) y avisa de que puede equivocarse; los gastos dicen «con IA». |
 | Versión y fecha de cada documento | ✅ | `LEGAL_VER` y `LEGAL_FECHA` en `src/src.html`. Si cambia algo importante, subir la versión. |
@@ -38,7 +39,7 @@ Estado: ✅ hecho · ❌ falta (trabajo técnico) · ➖ no aplica · ❓ decide
 | Plazos de conservación y borrado | ❓ | Ya se borran solos los intentos (24 h) y, desde el 02-12, las sesiones y enlaces de recuperación caducados. Propuesta: datos mientras dure el servicio; al terminar, entregar copia a SGM y borrar en 30 días; copias de seguridad (`sgm_estado_copias`, hoy 200 versiones sin fecha límite) solo de los últimos 90 días. |
 | Datos de usuarios que van a la IA | ✅ | Explicado en la privacidad: texto, tarifa, nombres de clientes, presupuesto abierto, obras y fotos de tickets. La API de Anthropic no entrena con ellos. |
 | Lista pública de servicios | ✅ | En la privacidad, con país. Los contratos, en «Contratos de encargado». |
-| SDK y recursos de terceros | ❌ | Google Fonts (Archivo, Instrument Sans) y cdnjs (html2canvas, jsPDF) se cargan antes de nada y reciben la IP. Ya está dicho en la privacidad; falta alojarlos en el propio servidor (también en `portafolio/`). |
+| SDK y recursos de terceros | ✅ | 05-12-2026: letras en `src/fonts/` (woff2 + OFL) y html2canvas y jsPDF en `src/vendor/`, copiados a `dist/` al generar; el portafolio usa `../fonts/`. Comprobado en el navegador: app, demo y portafolio no piden nada fuera del propio servidor. Antes se cargaban de Google Fonts y cdnjs. |
 | Menores | ➖ | Solo usuarios profesionales autorizados. |
 | Brechas de seguridad | ✅ | Plan escrito abajo. |
 | Cancelar tan fácil como contratar / botón de desistimiento | ➖ | No hay contratación ni suscripción dentro de la app. |
@@ -49,7 +50,7 @@ Estado: ✅ hecho · ❌ falta (trabajo técnico) · ➖ no aplica · ❓ decide
 | Reseñas | ➖ | No se publican reseñas. |
 | Promesas que se cumplen | ✅ | Portafolio: «Cumple el registro diario de jornada» cambiado a «Pensada para llevar…» (la app de fichajes es aún una demostración). |
 | Logos de otras marcas | ✅ | Solo el de SGM, que es del cliente. Obramat y Leroy Merlin salen solo como nombre de tienda en la tarifa, sin logos. |
-| Licencias de código de terceros | ✅ | html2canvas 1.4.1 (MIT) y jsPDF 2.5.1 (MIT), por cdnjs con su aviso de licencia; letras Archivo e Instrument Sans (SIL OFL 1.1). |
+| Licencias de código de terceros | ✅ | html2canvas 1.4.1 (MIT) y jsPDF 2.5.1 (MIT), en `src/vendor/` con su aviso de licencia dentro; letras Archivo e Instrument Sans (SIL OFL 1.1). |
 | Marcar contenido generado con IA | ➖ | La IA propone partidas que Sergio revisa y firma como suyas; no se publica contenido generado. |
 | Contenido que suben los usuarios | ➖ | Las fotos de tickets son privadas de la cuenta; nadie más las ve. |
 

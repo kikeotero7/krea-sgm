@@ -1,11 +1,9 @@
 <title>SGM Presupuestos</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#14261a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" async></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" async></script>
+<link rel="stylesheet" href="__BASE__fonts/fonts.css">
+<script src="__BASE__vendor/html2canvas.min.js" async></script>
+<script src="__BASE__vendor/jspdf.umd.min.js" async></script>
 <style>
 /* Layout: cuaderno de obra — barra lateral blanca con el logo, área de trabajo verdosa, total siempre visible como un ticket */
 :root{
@@ -1067,7 +1065,7 @@ function vRecovery(){
 }
 /* ---------- Información legal ---------- */
 // Versión de los textos legales: si cambia algo importante, subirla y pedir otra vez la aceptación
-const LEGAL_VER='1',LEGAL_FECHA='02-12-2026';
+const LEGAL_VER='1.1',LEGAL_FECHA='05-12-2026';
 const LEGAL={
  aviso:['Aviso legal',`<p>SGM · Presupuestos es la aplicación de Construcciones SGM, creada y desarrollada por KREAVANCE.</p>
   <ul><li><b>Titular:</b> Sergio García Molina (Construcciones SGM)</li><li><b>NIF:</b> __SGM_NIF__</li><li><b>Domicilio:</b> __SGM_DOMICILIO__</li><li><b>Contacto:</b> __SGM_CORREO__</li></ul>
@@ -1078,7 +1076,7 @@ const LEGAL={
   <p><b>Qué datos se guardan:</b> el correo y la contraseña (cifrada) para entrar; los presupuestos, facturas, clientes (nombre, teléfono, correo, dirección y NIF), obras, gastos y fotos de tickets que se añaden en la app.</p>
   <p><b>Para qué:</b> solo para que la app funcione: preparar y enviar presupuestos y facturas, y llevar el control de obras y gastos. No se venden ni se ceden datos y no se usan para publicidad.</p>
   <p><b>Base legal:</b> la prestación del servicio contratado y, para los datos de clientes, la relación comercial entre SGM y cada cliente. Al crear la cuenta se guarda qué versión de las condiciones y de esta política se aceptó, y cuándo.</p>
-  <p><b>Quién ayuda a prestar el servicio:</b> OVHcloud (alojamiento de la web, base de datos y envío de los correos de la app; servidores en Francia) y Anthropic (EE. UU.; asistente con inteligencia artificial). Al abrir la app, además, se descargan los tipos de letra de Google Fonts (Google, EE. UU.) y las librerías para crear los PDF de cdnjs (Cloudflare, EE. UU.), que reciben la dirección IP del dispositivo.</p>
+  <p><b>Quién ayuda a prestar el servicio:</b> OVHcloud (alojamiento de la web, base de datos y envío de los correos de la app; servidores en Francia) y Anthropic (EE. UU.; asistente con inteligencia artificial). Los tipos de letra y las librerías para crear los PDF se sirven desde el propio alojamiento de la app: al abrirla no se conecta a Google ni a otros servicios de fuera.</p>
   <p><b>Asistente con inteligencia artificial:</b> cuando usas el asistente de presupuestos o rellenas un gasto con la voz o con la foto de un ticket, se envía a Anthropic lo que escribes o dictas, tu tarifa, los nombres de tus clientes, el presupuesto abierto, el nombre, el cliente y la dirección de tus obras (en los gastos) y la foto del ticket. Anthropic no usa estos datos para entrenar sus modelos. No escribas en el asistente datos que no hagan falta.</p>
   <p><b>Dictado por voz:</b> el micrófono usa el reconocimiento de voz del navegador o del móvil (en Chrome lo procesa Google; en iPhone, Apple).</p>
   <p><b>Seguridad de la cuenta:</b> para frenar a quien pruebe contraseñas, se guardan durante 24 horas la dirección IP y el correo de cada intento de entrada, de alta o de recuperación de la contraseña. Las sesiones y los enlaces de recuperación caducados se borran solos.</p>
@@ -1087,7 +1085,7 @@ const LEGAL={
  condiciones:['Condiciones de uso',`<p>Al crear una cuenta aceptas estas condiciones.</p>
   <ul><li>La app ayuda a preparar presupuestos, facturas y el control de obras. No es un programa de contabilidad oficial ni sustituye al gestor.</li><li>El asistente con IA puede equivocarse: revisa siempre partidas, medidas y precios antes de enviar un presupuesto o una factura.</li><li>Los precios de la tarifa son orientativos; cada presupuesto es responsabilidad de quien lo emite.</li><li>Eres responsable de tu cuenta y de los datos que guardas. No guardes contenido ilegal ni datos de terceros sin permiso.</li><li>KREAVANCE se reserva el derecho de admisión: puede suspender o cerrar cuentas que hagan un uso fraudulento, abusivo o contrario a estas condiciones.</li><li>La app y estas condiciones pueden mejorar o cambiar; se avisará de los cambios importantes.</li><li>Se aplica la ley española.</li></ul>`],
  cookies:['Cookies',`<p>La app no usa cookies de publicidad ni de seguimiento. Solo guarda en el navegador lo imprescindible para funcionar: la sesión iniciada, una copia de tus datos para trabajar sin conexión y una copia de la app para que abra rápido. Por eso no necesita consentimiento.</p>
-  <p>Al abrir la app se descargan los tipos de letra de Google Fonts y las librerías para crear los PDF de cdnjs (Cloudflare). No instalan cookies, pero reciben la dirección IP del dispositivo.</p>`]
+  <p>Los tipos de letra y las librerías para crear los PDF están en el propio alojamiento de la app: al abrirla no se descarga nada de Google ni de otros servicios de fuera, y ninguno de ellos recibe la dirección IP del dispositivo.</p>`]
 };
 function vLegal(k){
   const back=AUTH?()=>{S.view='ajustes';render()}:()=>render();
